@@ -16,7 +16,9 @@ class mofasser:
         self.embedding_function = SentenceTransformerEmbeddings(model_name=embedding_model_name,
                                                                 model_kwargs={'device': self.device})
         if load_store:
-            self.vector_store = FAISS.load_local(f"FAISS_vector_store", self.embedding_function)
+            self.vector_store = FAISS.load_local(f"FAISS_vector_store", 
+                                                 self.embedding_function,
+                                                 allow_dangerous_deserialization = True)
             
     def create_vector_store(self, vector_store_type = "FAISS"):
         documents = self.loader.load() # to be used in RAG DB Building in Langchain
