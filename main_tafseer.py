@@ -2,9 +2,10 @@ import pandas as pd
 from langchain.document_loaders import DataFrameLoader
 from langchain.embeddings import HuggingFaceEmbeddings
 from langchain.vectorstores import FAISS, Chroma
-from langchain_community.embeddings import HuggingFaceHubEmbeddings
+# from langchain_community.embeddings import HuggingFaceHubEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from langchain.embeddings.sentence_transformer import SentenceTransformerEmbeddings
-
+import os
 
 class mofasser:
     def __init__(self, embedding_model_name, data, device = 'mps', load_store = True):
@@ -13,15 +14,16 @@ class mofasser:
         self.data = data
         self.df = pd.read_csv(data)
         self.loader = DataFrameLoader(self.df, page_content_column="tafseer")
-        self.embedding_function = SentenceTransformerEmbeddings(model_name=embedding_model_name,
-                                                                model_kwargs={'device': self.device})
+        # self.embedding_function = SentenceTransformerEmbeddings(model_name=embedding_model_name,
+        #                                                         model_kwargs={'device': self.device})
+        self.embedding_function = OpenAIEmbeddings(model="text-embedding-3-large")
         if load_store:
             self.vector_store = FAISS.load_local(f"FAISS_vector_store", 
                                                  self.embedding_function,
-                                                 allow_dangerous_deserialization = True)
-            
-    def create_vector_store(self, vector_store_type = "FAISS"):
-        documents = self.loader.load() # to be used in RAG DB Building in Langchain
+                                                 allow_dangerous_deserialization=True)
+
+    def create_vector_store(self, vector_store_type="FAISS"):
+        documents = self.loader.load()  # to be used in RAG DB Building in Langchain
         if vector_store_type == "FAISS":
             self.vector_store = FAISS.from_documents(documents, self.embedding_function)
         elif vector_store_type == "Chroma":
