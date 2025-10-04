@@ -4,4 +4,4 @@ langchain-community==0.0.34
 langchain-openai==0.3.34
 Flask==3.0.3
 Flask-Cors==4.0.0
-faiss-cpu==1.8.0
+faiss-cpu
