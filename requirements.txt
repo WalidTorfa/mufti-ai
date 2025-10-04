@@ -1,4 +1,4 @@
-pandas==2.1.4
+pandas
 langchain==0.1.16
 langchain-community==0.0.34
 langchain-openai==0.3.34
