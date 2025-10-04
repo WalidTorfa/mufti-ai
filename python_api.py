@@ -22,7 +22,7 @@ def api():
                         with_score = False,
                         k = k)
     
-    return output
+    return jsonify(output)
 
 @app.route('/health', methods=['GET'])
 def health_check():
